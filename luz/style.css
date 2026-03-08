@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  color: white;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.purple-bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #240046, #10002b);
+  opacity: 0;
+  transition: opacity 6s ease-in-out;
+  z-index: 0;
+}
+
+.nebula {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(123,44,191,0.5), transparent 45%),
+    radial-gradient(circle at 70% 60%, rgba(157,78,221,0.5), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(199,125,255,0.4), transparent 45%);
+  animation: moveNebula 25s linear infinite;
+  opacity: 0;
+  filter: blur(40px);
+  transition: opacity 6s ease-in-out;
+  z-index: 1;
+}
+
+@keyframes moveNebula {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.center-text {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  width: 100%;
+}
+
+.center-text h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  opacity: 0;
+  transition: opacity 2s ease;
+  text-shadow:
+    0 0 20px #c77dff,
+    0 0 40px #9d4edd,
+    0 0 80px #7b2cbf;
+}
+
+/* LUZ CENTRAL */
+.light-core {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  transform: translate(-50%, -50%) scale(0);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #e0aaff 25%, #c77dff 50%, #7b2cbf 75%, transparent 100%);
+  filter: blur(50px);
+  opacity: 0;
+  z-index: 3;
+}
+
+/* Crescimento suave */
+.light-core.grow {
+  animation: growLight 8s ease-in-out forwards;
+}
+
+@keyframes growLight {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(6);
+    opacity: 0;
+  }
+}
+
+/* TEXTO FINAL */
+.final-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.3);
+  font-size: 5rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  opacity: 0;
+  color: white;
+  text-shadow:
+    0 0 30px #e0aaff,
+    0 0 60px #c77dff,
+    0 0 120px #9d4edd;
+  transition: all 3s ease;
+}
+
+/* CONTAINER DOS EFEITOS */
+#effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* Corações e flores */
+.floating {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp linear forwards;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Fogos */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 70%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(8);
+    opacity: 0;
+  }
+}
+
+#fireworksCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+}
